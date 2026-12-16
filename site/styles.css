@@ -1,0 +1,2001 @@
+/* ==========================================================================
+   ETF Swing Dashboard — Apple HIG Dark Mode Design System
+   Neutral Graphite Elevation · System Typography · Accessible Contrast (>=4.5:1)
+   Chinese Market Convention: Red = Up / Bullish, Green = Down / Bearish
+   ========================================================================== */
+
+:root {
+  /* Typography — System Font Stacks Only (No External/CDN Dependencies) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+    "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Neutral Dark Elevation Hierarchy (Base → Surface → Elevated Sheet) */
+  --bg-canvas: #0d0f12;
+  --bg-surface: #16181d;
+  --bg-surface-alt: #1a1d24;
+  --bg-surface-hover: #21252e;
+  --bg-inset: #111318;
+  --bg-sheet: #1c1f26;
+  --bg-sheet-card: #242831;
+  --bg-seg-active: #2d323d;
+
+  /* Functional Layer Glass (Toolbar & Modal Header ONLY — Never on Content) */
+  --glass-bar: rgba(20, 22, 27, 0.8);
+  --glass-sheet-head: rgba(28, 31, 38, 0.86);
+  --glass-table-head: rgba(24, 27, 33, 0.94);
+
+  /* Hairlines & Separators */
+  --sep-subtle: rgba(255, 255, 255, 0.055);
+  --sep: rgba(255, 255, 255, 0.09);
+  --sep-strong: rgba(255, 255, 255, 0.15);
+  --sep-group: rgba(255, 255, 255, 0.12);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Softened Dark Mode Label Hierarchy (WCAG AA/AAA Verified on All Surfaces) */
+  --label-primary: #f5f5f7;
+  --label-secondary: #b8c0cc;
+  --label-tertiary: #959eae;
+  --label-quaternary: #6c7584;
+
+  /* System Accent & Interactive Controls */
+  --accent: #0a84ff;
+  --accent-btn: #0066d6;       /* 5.42:1 contrast with #FFFFFF */
+  --accent-btn-hover: #0070ea; /* 4.66:1 contrast with #FFFFFF */
+  --accent-btn-active: #0055b8;/* 7.02:1 contrast with #FFFFFF */
+  --accent-text: #64b5ff;
+  --accent-soft: rgba(10, 132, 255, 0.14);
+  --accent-border: rgba(100, 181, 255, 0.36);
+  --focus-ring: #5ac8fa;
+
+  /* Restrained Holding Marker (Warm Champagne Gold) */
+  --gold: #f5b82e;
+  --gold-text: #ffd666;
+  --gold-soft: rgba(245, 184, 46, 0.13);
+  --gold-border: rgba(245, 184, 46, 0.32);
+  --holding-row-bg: rgba(245, 184, 46, 0.04);
+  --holding-row-hover: rgba(245, 184, 46, 0.085);
+
+  /* Chinese Market Signals: Red = Up / Bullish, Green = Down / Bearish */
+  --up: #ff756b;
+  --up-strong: #ffa39b;
+  --up-soft: rgba(255, 69, 58, 0.14);
+  --up-border: rgba(255, 117, 107, 0.32);
+
+  --down: #3ce090;
+  --down-strong: #6eebb0;
+  --down-soft: rgba(48, 209, 88, 0.13);
+  --down-border: rgba(60, 224, 144, 0.3);
+
+  /* High-Salience Risk Veto (IOPV Premium > 2%) */
+  --veto-bg: rgba(220, 38, 38, 0.28);
+  --veto-border: rgba(255, 117, 107, 0.72);
+  --veto-text: #ffeceb;
+
+  /* Neutral Trend Pill (均线缠绕) */
+  --neutral-bg: rgba(255, 255, 255, 0.06);
+  --neutral-border: rgba(255, 255, 255, 0.13);
+  --neutral-text: #cbd2dd;
+
+  /* System Status (Distinct Iconography + Clear Hue) */
+  --status-ok: #30d158;
+  --status-partial: #ffb340;
+  --status-failed: #ff6961;
+
+  /* Chart Reference Palette */
+  --chart-close: #f5f5f7;
+  --chart-boll-up: #ffb340;
+  --chart-ma20: #5ac8fa;
+  --chart-boll-dn: #3ce090;
+
+  /* Geometry & Depth */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-sheet: 20px;
+
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-surface-hover: 0 4px 12px rgba(0, 0, 0, 0.34), 0 14px 32px rgba(0, 0, 0, 0.3);
+  --shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+/* ==========================================================================
+   Base Reset & Typography Helpers
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--label-primary);
+  background-color: var(--bg-canvas);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Tabular system numerals for crisp vertical alignment without monospace sprawl */
+.num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.num-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   Top Functional Toolbar (Liquid Glass Functional Layer)
+   ========================================================================== */
+.topbar {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--sep);
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  color: var(--label-primary);
+}
+
+.brand p {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--label-tertiary);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--label-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--sep-subtle);
+}
+
+.meta-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--label-primary);
+}
+
+.meta-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--sep-strong);
+  display: inline-block;
+}
+
+.meta-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label-tertiary);
+}
+
+.meta-time-label {
+  color: var(--label-tertiary);
+}
+
+.meta-time strong {
+  color: var(--label-primary);
+  font-weight: 500;
+}
+
+.meta-tz {
+  font-size: 11.5px;
+  color: var(--label-tertiary);
+}
+
+/* Status indicator: shape + color (never color alone) */
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--label-secondary);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-dot::before {
+  content: "·";
+}
+
+.status-dot.ok {
+  background: rgba(48, 209, 88, 0.18);
+  color: var(--status-ok);
+  box-shadow: inset 0 0 0 1px rgba(48, 209, 88, 0.42);
+}
+
+.status-dot.ok::before {
+  content: "✓";
+}
+
+.status-dot.partial {
+  background: rgba(255, 179, 64, 0.18);
+  color: var(--status-partial);
+  box-shadow: inset 0 0 0 1px rgba(255, 179, 64, 0.45);
+}
+
+.status-dot.partial::before {
+  content: "!";
+}
+
+.status-dot.failed {
+  background: rgba(255, 105, 97, 0.2);
+  color: var(--status-failed);
+  box-shadow: inset 0 0 0 1px rgba(255, 105, 97, 0.5);
+}
+
+.status-dot.failed::before {
+  content: "✕";
+}
+
+/* Prominent macOS Tinted Push Button (Single Prominent CTA per View) */
+.btn-refresh {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--accent-btn);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  min-height: 34px;
+  padding: 0 15px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: var(--accent-btn-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(0, 102, 214, 0.35);
+}
+
+.btn-refresh:active:not(:disabled) {
+  background: var(--accent-btn-active);
+  transform: scale(0.985);
+}
+
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-refresh-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.btn-refresh.loading .btn-refresh-icon {
+  display: none;
+}
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.34);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+
+.btn-refresh.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Main Content Container & Section Rhythm
+   ========================================================================== */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+}
+
+.dashboard-section {
+  margin-bottom: 34px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 20px;
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+  color: var(--label-primary);
+}
+
+.section-sub {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--label-tertiary);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Error / Alert Banner
+   ========================================================================== */
+.alert-banner {
+  display: none;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 69, 58, 0.12);
+  border: 1px solid rgba(255, 117, 107, 0.36);
+  color: #ffdfdc;
+  font-size: 13px;
+}
+
+.alert-banner.visible {
+  display: block;
+}
+
+.alert-banner-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--up-strong);
+}
+
+.alert-list {
+  list-style: none;
+  max-height: 140px;
+  overflow-y: auto;
+  display: grid;
+  gap: 5px;
+}
+
+.alert-list li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #ffe9e7;
+}
+
+/* ==========================================================================
+   Semantic Badges & Trend Pills (Distinct Shapes + Labels, Not Color Alone)
+   ========================================================================== */
+.badge-holding,
+.badge-cat,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge-holding {
+  background: var(--gold-soft);
+  color: var(--gold-text);
+  border-color: var(--gold-border);
+  letter-spacing: 0.01em;
+}
+
+.badge-holding-star {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.badge-cat {
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--label-secondary);
+  border-color: var(--sep);
+  font-weight: 500;
+}
+
+.pill {
+  height: 23px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pill-glyph {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pill-bull {
+  background: var(--up-soft);
+  color: var(--up-strong);
+  border-color: var(--up-border);
+}
+
+.pill-bear {
+  background: var(--down-soft);
+  color: var(--down-strong);
+  border-color: var(--down-border);
+}
+
+.pill-tangle {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+  border-color: var(--neutral-border);
+}
+
+.pill-veto {
+  background: var(--veto-bg);
+  color: var(--veto-text);
+  border-color: var(--veto-border);
+  font-weight: 600;
+  gap: 5px;
+  padding: 0 9px;
+}
+
+.pill-veto-svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--up-strong);
+}
+
+.pill-unavail {
+  height: 22px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--label-tertiary);
+  border: 1px dashed var(--sep-strong);
+}
+
+.pill-status-ok {
+  background: var(--down-soft);
+  color: var(--down-strong);
+  border-color: var(--down-border);
+}
+
+/* ==========================================================================
+   Holdings Cards (159516, 588000) — Calm Content Layer, Hairline Inset Grid
+   ========================================================================== */
+.holdings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.holding-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--sep);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px 16px;
+  cursor: pointer;
+  box-shadow: var(--specular-top), var(--shadow-surface);
+  transition: background-color 0.16s ease, border-color 0.16s ease,
+    transform 0.16s ease, box-shadow 0.16s ease;
+  overflow: hidden;
+}
+
+/* Restrained whisper-thin warm gold accent along leading top edge for holdings */
+.holding-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 184, 46, 0.7) 0%,
+    rgba(245, 184, 46, 0.18) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.holding-card:hover {
+  background: #1a1d23;
+  border-color: var(--sep-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--specular-top), var(--shadow-surface-hover);
+}
+
+.holding-card:active {
+  transform: translateY(0);
+}
+
+.hc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.hc-identity {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hc-title-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.hc-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  color: var(--label-primary);
+  line-height: 1.25;
+}
+
+.hc-code {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label-secondary);
+  letter-spacing: 0.01em;
+}
+
+.hc-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hc-price-box {
+  text-align: right;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.hc-px {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+.hc-chg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  line-height: 1.2;
+}
+
+.hc-chg-pill.up {
+  background: var(--up-soft);
+  color: var(--up-strong);
+  border: 1px solid var(--up-border);
+}
+
+.hc-chg-pill.down {
+  background: var(--down-soft);
+  color: var(--down-strong);
+  border: 1px solid var(--down-border);
+}
+
+.hc-chg-pill.muted {
+  background: var(--neutral-bg);
+  color: var(--label-secondary);
+  border: 1px solid var(--neutral-border);
+}
+
+.dir-arrow {
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Unified Hairline-Divided 3x2 Inset Metric Grid (No Box-Inside-Box Clutter) */
+.hc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--sep-subtle);
+  border: 1px solid var(--sep-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.metric-cell {
+  background: var(--bg-inset);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--label-tertiary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.25;
+}
+
+.metric-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.metric-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--label-primary);
+  line-height: 1.25;
+}
+
+.metric-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   Signature Element: Calibrated Bollinger %b Position Rail (0% · 50% · 100%)
+   ========================================================================== */
+.pctb-rail {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.pctb-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.085);
+}
+
+/* Calibrated reference ticks at 20% (oversold), 50% (MA20), 80% (overbought) */
+.pctb-tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.pctb-tick.mid {
+  top: -3px;
+  bottom: -3px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.pctb-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(90, 200, 250, 0.45);
+}
+
+.pctb-fill.high {
+  background: rgba(255, 117, 107, 0.5);
+}
+
+.pctb-fill.low {
+  background: rgba(60, 224, 144, 0.5);
+}
+
+.pctb-marker {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--chart-ma20);
+  box-shadow: 0 0 0 2px var(--bg-inset);
+}
+
+.pctb-marker.high {
+  background: var(--up);
+}
+
+.pctb-marker.low {
+  background: var(--down);
+}
+
+.hc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sep-subtle);
+  font-size: 12px;
+  color: var(--label-tertiary);
+}
+
+.hc-foot-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.hc-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hc-detail-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent-text);
+  font-weight: 500;
+  font-size: 12px;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.hc-detail-cue svg {
+  width: 12px;
+  height: 12px;
+}
+
+.holding-card:hover .hc-detail-cue {
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   macOS Segmented Control Filter Bar
+   ========================================================================== */
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: var(--bg-inset);
+  border: 1px solid var(--sep);
+  border-radius: 10px;
+}
+
+.filter-btn {
+  appearance: none;
+  font-family: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--label-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  white-space: nowrap;
+}
+
+.filter-btn:hover:not(.active) {
+  color: var(--label-primary);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.filter-btn:active {
+  transform: scale(0.985);
+}
+
+.filter-btn.active {
+  background: var(--bg-seg-active);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: var(--label-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-seg);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.075);
+  color: var(--label-secondary);
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--label-primary);
+}
+
+.filter-count.has-warn {
+  background: rgba(255, 69, 58, 0.24);
+  color: var(--up-strong);
+}
+
+.filter-btn.active .filter-count.has-warn {
+  background: rgba(255, 69, 58, 0.36);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Watchlist Table (macOS Multi-Column Alternating Row Table)
+   ========================================================================== */
+.table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--sep);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--specular-top), var(--shadow-surface);
+  overflow-x: clip;
+}
+
+table.watchlist-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Two-Row Grouped Sticky Header */
+.watchlist-table thead tr.group-row th {
+  height: 29px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--label-tertiary);
+  background: var(--glass-table-head);
+  border-bottom: 1px solid var(--sep-subtle);
+  text-align: center;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+
+.watchlist-table thead tr.group-row th:first-child {
+  text-align: left;
+  padding-left: 18px;
+  border-top-left-radius: var(--radius-lg);
+}
+
+.watchlist-table thead tr.group-row th:last-child {
+  border-top-right-radius: var(--radius-lg);
+}
+
+.watchlist-table thead tr.col-row th {
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  background: var(--glass-table-head);
+  border-bottom: 1px solid var(--sep);
+  text-align: right;
+  white-space: nowrap;
+  position: sticky;
+  top: 29px;
+  z-index: 5;
+}
+
+.watchlist-table thead tr.col-row th:first-child,
+.watchlist-table tbody td:first-child {
+  text-align: left;
+  padding-left: 18px;
+}
+
+.watchlist-table thead tr.col-row th:last-child,
+.watchlist-table tbody td:last-child {
+  padding-right: 18px;
+}
+
+.watchlist-table thead tr.col-row th.col-center,
+.watchlist-table tbody td.col-center {
+  text-align: center;
+}
+
+/* Delicate Column Group Boundaries */
+.watchlist-table thead .grp-start {
+  border-left: 1px solid var(--sep-group);
+}
+
+.watchlist-table tbody td.grp-start {
+  border-left: 1px solid var(--sep-subtle);
+}
+
+/* Table Body Rows with Alternating Tints */
+.watchlist-table tbody tr {
+  cursor: pointer;
+  background: var(--bg-surface);
+  transition: background-color 0.12s ease;
+}
+
+.watchlist-table tbody tr:nth-child(even) {
+  background: var(--bg-surface-alt);
+}
+
+.watchlist-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+
+.watchlist-table tbody tr.holding-row {
+  background: linear-gradient(90deg, var(--holding-row-bg), var(--bg-surface) 38%);
+}
+
+.watchlist-table tbody tr.holding-row:hover {
+  background: linear-gradient(90deg, var(--holding-row-hover), var(--bg-surface-hover) 42%);
+}
+
+.watchlist-table tbody tr.holding-row td:first-child {
+  box-shadow: inset 2.5px 0 0 var(--gold);
+}
+
+/* Keyboard Focus Row Highlight (HIG Focus and Selection) */
+.watchlist-table tbody tr:focus-visible {
+  outline: none;
+  background: rgba(10, 132, 255, 0.14);
+}
+
+.watchlist-table tbody tr:focus-visible td {
+  box-shadow: inset 0 1.5px 0 var(--focus-ring), inset 0 -1.5px 0 var(--focus-ring);
+}
+
+.watchlist-table tbody tr:focus-visible td:first-child {
+  box-shadow: inset 3px 0 0 var(--focus-ring), inset 0 1.5px 0 var(--focus-ring),
+    inset 0 -1.5px 0 var(--focus-ring);
+}
+
+.watchlist-table tbody tr:focus-visible td:last-child {
+  box-shadow: inset -2px 0 0 var(--focus-ring), inset 0 1.5px 0 var(--focus-ring),
+    inset 0 -1.5px 0 var(--focus-ring);
+}
+
+.watchlist-table tbody td {
+  padding: 13px 12px;
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--sep-subtle);
+}
+
+.watchlist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.watchlist-table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--radius-lg);
+}
+
+.watchlist-table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+/* Table Cell Layouts */
+.etf-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.etf-cell-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.etf-code {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label-primary);
+}
+
+.etf-name {
+  font-size: 12.5px;
+  color: var(--label-secondary);
+  font-weight: 400;
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.3;
+}
+
+.cell-primary {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cell-sub {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.boll-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 64px;
+}
+
+.boll-cell .pctb-rail {
+  width: 62px;
+  height: 8px;
+}
+
+.boll-cell .pctb-track {
+  height: 3.5px;
+}
+
+.boll-cell .pctb-marker {
+  width: 6.5px;
+  height: 6.5px;
+  box-shadow: 0 0 0 1.5px var(--bg-surface);
+}
+
+.watchlist-table tbody tr:nth-child(even) .boll-cell .pctb-marker {
+  box-shadow: 0 0 0 1.5px var(--bg-surface-alt);
+}
+
+.shares-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  line-height: 1.3;
+}
+
+.shares-line {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.shares-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--label-tertiary);
+  min-width: 24px;
+  text-align: right;
+}
+
+.stop-cell-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.row-chevron {
+  width: 13px;
+  height: 13px;
+  color: var(--label-quaternary);
+  flex-shrink: 0;
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.watchlist-table tbody tr:hover .row-chevron,
+.watchlist-table tbody tr:focus-visible .row-chevron {
+  color: var(--label-secondary);
+  transform: translateX(2px);
+}
+
+.empty-cell {
+  text-align: center !important;
+  padding: 44px 20px !important;
+  color: var(--label-tertiary) !important;
+  font-size: 13.5px;
+}
+
+.table-scroll-hint {
+  display: none;
+  font-size: 12px;
+  color: var(--label-tertiary);
+  margin-top: 8px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footnote {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sep);
+  font-size: 12px;
+  color: var(--label-tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  line-height: 1.6;
+}
+
+.footnote-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.footnote-label {
+  color: var(--label-secondary);
+  font-weight: 600;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--sep);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.legend-sep {
+  color: var(--label-tertiary);
+}
+
+/* ==========================================================================
+   Detail Modal Sheet (Elevated Dark Sheet + Liquid Glass Sticky Header)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 60;
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: backdropIn 0.16s ease-out;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  width: 100%;
+  max-width: 980px;
+  max-height: 88vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-sheet);
+  border: 1px solid var(--sep-strong);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
+  outline: none;
+}
+
+.modal-backdrop.open .modal {
+  animation: sheetIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Sticky Translucent Sheet Header (Functional Layer over Scrolling Sheet Content) */
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 18px;
+  padding: 18px 24px 16px;
+  background: var(--glass-sheet-head);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--sep);
+}
+
+.modal-head-main {
+  min-width: 0;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--label-primary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  line-height: 1.3;
+}
+
+.modal-sub {
+  font-size: 12px;
+  color: var(--label-tertiary);
+  margin-top: 4px;
+}
+
+.modal-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.modal-quote-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-quote-px {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.modal-close {
+  appearance: none;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--sep-strong);
+  color: var(--label-primary);
+  border-radius: var(--radius-sm);
+  min-height: 32px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.modal-close:active {
+  transform: scale(0.98);
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid var(--sep);
+  border-radius: 4px;
+  padding: 1px 5px;
+  line-height: 1.3;
+}
+
+.modal-body {
+  padding: 20px 24px 26px;
+}
+
+/* ==========================================================================
+   Detail Chart Container & Interactive Scrub Readout
+   ========================================================================== */
+.chart-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--sep);
+  border-radius: var(--radius-md);
+  padding: 14px 18px 12px;
+  margin-bottom: 14px;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+
+.chart-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--label-primary);
+}
+
+.chart-meta {
+  font-size: 12px;
+  color: var(--label-tertiary);
+}
+
+.chart-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 28px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--sep-subtle);
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.chart-readout-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.chart-readout-hint {
+  font-size: 11.5px;
+  color: var(--label-tertiary);
+}
+
+.chart-readout strong {
+  color: var(--label-primary);
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  color: var(--label-secondary);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-swatch-svg {
+  width: 18px;
+  height: 10px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.chart-stage {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+.chart-stage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  max-height: 214px;
+  display: block;
+  touch-action: pan-y;
+}
+
+.chart-scrub-surface {
+  cursor: crosshair;
+}
+
+/* ==========================================================================
+   Detail Grouped Panels (4 Panels inside Sheet)
+   ========================================================================== */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.detail-box {
+  background: var(--bg-sheet-card);
+  border: 1px solid var(--sep);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--specular-top);
+}
+
+.detail-box h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-primary);
+  margin-bottom: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sep);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-box-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--label-tertiary);
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  padding: 6.5px 0;
+  border-bottom: 1px solid var(--sep-subtle);
+}
+
+.kv:last-of-type {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.kv-k {
+  color: var(--label-secondary);
+}
+
+.kv-v {
+  text-align: right;
+  color: var(--label-primary);
+}
+
+.detail-note {
+  font-size: 12px;
+  color: var(--label-tertiary);
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--sep-subtle);
+  line-height: 1.5;
+}
+
+.modal-errors {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 69, 58, 0.12);
+  border: 1px solid rgba(255, 117, 107, 0.36);
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: #ffdfdc;
+}
+
+/* Daily Share Flow Table with Proportional Diverging Bars */
+.subtable {
+  width: 100%;
+  min-width: 0;
+  font-size: 12.5px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.subtable th {
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: var(--label-tertiary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--sep);
+  text-align: right;
+}
+
+.subtable th.col-flow {
+  text-align: center;
+  width: 48%;
+}
+
+.subtable td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--sep-subtle);
+  text-align: right;
+}
+
+:where(.subtable td) {
+  color: var(--label-secondary);
+}
+
+.subtable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.subtable tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.subtable th:first-child,
+.subtable td:first-child {
+  text-align: left;
+}
+
+.flow-track {
+  position: relative;
+  height: 8px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.flow-axis {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.flow-bar {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  border-radius: 999px;
+}
+
+.flow-bar.inflow {
+  left: 50%;
+  background: linear-gradient(90deg, rgba(255, 117, 107, 0.45), var(--up));
+}
+
+.flow-bar.outflow {
+  right: 50%;
+  background: linear-gradient(270deg, rgba(60, 224, 144, 0.45), var(--down));
+}
+
+/* ==========================================================================
+   Global Accessible Focus Rings
+   ========================================================================== */
+.btn-refresh:focus-visible,
+.filter-btn:focus-visible,
+.modal-close:focus-visible,
+.holding-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Semantic Utility Colors (Always Placed Last So Market Signals Win)
+   ========================================================================== */
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.muted {
+  color: var(--label-tertiary);
+}
+
+.dim {
+  color: var(--label-tertiary);
+}
+
+.num-strong {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Accessibility System Preferences (Reduced Transparency / Motion / Contrast)
+   ========================================================================== */
+@media (prefers-reduced-transparency: reduce) {
+  .topbar,
+  .modal-head,
+  .watchlist-table thead tr.group-row th,
+  .watchlist-table thead tr.col-row th {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .topbar {
+    background: #14161b;
+  }
+
+  .modal-head {
+    background: #1c1f26;
+  }
+
+  .modal-backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.82);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --sep-subtle: rgba(255, 255, 255, 0.16);
+    --sep: rgba(255, 255, 255, 0.24);
+    --sep-strong: rgba(255, 255, 255, 0.36);
+    --sep-group: rgba(255, 255, 255, 0.3);
+    --label-secondary: #d4dbe6;
+    --label-tertiary: #b6c0cf;
+    --focus-ring: #8ad4ff;
+  }
+
+  .holding-card,
+  .table-wrap,
+  .detail-box,
+  .chart-box,
+  .modal {
+    border-width: 1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .holding-card:hover,
+  .holding-card:active,
+  .btn-refresh:active,
+  .filter-btn:active,
+  .modal-close:active {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Size-Class Breakpoints
+   ========================================================================== */
+@media (max-width: 1240px) {
+  .topbar-inner {
+    padding: 15px 20px;
+  }
+
+  .container {
+    padding: 22px 20px 52px;
+  }
+
+  .table-scroll-hint {
+    display: block;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table.watchlist-table {
+    min-width: 1120px;
+  }
+
+  /* Keep ETF code/name column pinned on horizontal scroll */
+  .watchlist-table thead tr.group-row th:first-child,
+  .watchlist-table thead tr.col-row th:first-child,
+  .watchlist-table tbody td:first-child {
+    position: sticky;
+    left: 0;
+  }
+
+  .watchlist-table thead tr.group-row th:first-child {
+    z-index: 8;
+  }
+
+  .watchlist-table thead tr.col-row th:first-child {
+    z-index: 7;
+  }
+
+  .watchlist-table tbody td:first-child {
+    z-index: 3;
+    background: var(--bg-surface);
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.32);
+  }
+
+  .watchlist-table tbody tr:nth-child(even) td:first-child {
+    background: var(--bg-surface-alt);
+  }
+
+  .watchlist-table tbody tr:hover td:first-child {
+    background: var(--bg-surface-hover);
+  }
+
+  .watchlist-table tbody tr.holding-row td:first-child {
+    background: #1c1d1e;
+    box-shadow: inset 2.5px 0 0 var(--gold), 4px 0 12px rgba(0, 0, 0, 0.34);
+  }
+
+  .watchlist-table tbody tr.holding-row:hover td:first-child {
+    background: #252627;
+  }
+}
+
+@media (max-width: 1020px) {
+  .holdings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar-inner {
+    padding: 14px 16px;
+  }
+
+  .container {
+    padding: 18px 14px 44px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .meta-pill {
+    flex: 1 1 auto;
+  }
+
+  /* Comfortable >= 44pt touch hit targets on compact viewports (HIG Accessibility) */
+  .btn-refresh,
+  .filter-btn,
+  .modal-close {
+    min-height: 44px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-head {
+    padding: 15px 16px 13px;
+  }
+
+  .modal-body {
+    padding: 16px 16px 22px;
+  }
+
+  .subtable th.col-flow,
+  .subtable td.col-flow {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .meta-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .meta-sep {
+    display: none;
+  }
+
+  .hc-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hc-px {
+    font-size: 27px;
+  }
+
+  .btn-refresh {
+    width: 100%;
+  }
+
+  .filter-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-btn {
+    justify-content: space-between;
+  }
+
+  .kbd-hint {
+    display: none;
+  }
+}
+
+/* GitHub Pages static snapshot label */
+.static-snapshot-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  color: #b8c0cc;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}

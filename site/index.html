@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETF 波段交易仪表盘 · Swing Dashboard</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-text">
+          <h1>ETF 波段交易仪表盘</h1>
+          <p>日线量价 · 均线排列 / BIAS_20 / 布林带 %b / RSI(14) / 2ATR 止损 / IOPV 溢价 / 份额申赎</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="meta-pill" aria-live="polite">
+          <span class="meta-status">
+            <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+            <span id="statusLabel">加载中...</span>
+          </span>
+          <span class="meta-sep" aria-hidden="true"></span>
+          <span class="meta-time">
+            <span class="meta-time-label">更新</span>
+            <strong id="updatedAt" class="num">--</strong>
+            <span class="meta-tz">Asia/Shanghai</span>
+          </span>
+        </div>
+        <span id="staticSnapshotBadge" class="static-snapshot-badge" title="本页为 GitHub Pages 静态快照，不连接实时行情接口">静态快照 · 非实时</span>
+
+        <button id="refreshBtn" class="btn-refresh" type="button" title="GitHub Pages 为静态快照，此按钮只重新载入已发布的快照，不会抓取实时行情">
+          <svg class="btn-refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="refreshBtnText">重新载入快照</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="alert-banner" role="alert">
+      <div class="alert-banner-header">
+        <span id="errorTitle">数据源警告 / 异常</span>
+        <span id="errorCount" class="mono"></span>
+      </div>
+      <ul id="errorList" class="alert-list"></ul>
+    </div>
+
+    <section class="dashboard-section" aria-labelledby="holdingsHeading">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="holdingsHeading" class="section-title">重点持仓标的</h2>
+          <p class="section-sub">159516 半导体设备ETF国泰 · 588000 科创50ETF华夏</p>
+        </div>
+      </div>
+      <div id="holdingsGrid" class="holdings-grid"></div>
+    </section>
+
+    <section class="dashboard-section" aria-labelledby="watchlistHeading">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 id="watchlistHeading" class="section-title">观察池全景监控</h2>
+          <p id="watchlistCountLabel" class="section-sub">共 12 只 ETF · 点击任意行查看 K 线与详情</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="观察池筛选">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">
+            <span>全部</span>
+            <span id="countAll" class="filter-count num">--</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="holding" aria-pressed="false">
+            <span>持仓</span>
+            <span id="countHolding" class="filter-count num">--</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="prem" aria-pressed="false">
+            <span>溢价预警 (&gt;2%)</span>
+            <span id="countPrem" class="filter-count num">--</span>
+          </button>
+          <button class="filter-btn" type="button" data-filter="bull" aria-pressed="false">
+            <span>多头排列</span>
+            <span id="countBull" class="filter-count num">--</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="watchlist-table">
+          <thead>
+            <tr class="group-row">
+              <th scope="colgroup" colspan="1">标的</th>
+              <th scope="colgroup" colspan="1" class="grp-start">实时行情</th>
+              <th scope="colgroup" colspan="4" class="grp-start">趋势与均线位置</th>
+              <th scope="colgroup" colspan="2" class="grp-start">动量与波动</th>
+              <th scope="colgroup" colspan="3" class="grp-start">溢价 · 资金 · 风控</th>
+            </tr>
+            <tr class="col-row">
+              <th scope="col">代码 / 名称</th>
+              <th scope="col" class="grp-start">现价 / 涨跌%</th>
+              <th scope="col" class="col-center grp-start">均线排列</th>
+              <th scope="col">MA20</th>
+              <th scope="col">BIAS_20</th>
+              <th scope="col">Boll %b</th>
+              <th scope="col" class="grp-start">RSI(14)</th>
+              <th scope="col">ATR%</th>
+              <th scope="col" class="grp-start">IOPV溢价</th>
+              <th scope="col">份额 5日 / 10日</th>
+              <th scope="col">2ATR止损位</th>
+            </tr>
+          </thead>
+          <tbody id="etfTableBody"></tbody>
+        </table>
+      </div>
+      <div class="table-scroll-hint">左右滑动表格查看更多指标（首列代码固定）</div>
+    </section>
+
+    <footer class="footnote">
+      <div class="footnote-group">
+        <span class="footnote-label">数据源</span>
+        <span>腾讯行情 (qt.gtimg.cn) · 新浪日线 (money.finance.sina.com.cn) · 东财净值 (eastmoney.com) · 上交所份额 (query.sse.com.cn)</span>
+      </div>
+      <div class="footnote-group">
+        <span class="legend-chip"><span class="up">▲ 红涨</span><span class="legend-sep">/</span><span class="down">▼ 绿跌</span></span>
+        <span>绝不编造行情；深交所 (159xxx) 份额接口受限时按规范显示不可用；IOPV 溢价 &gt; 2% 触发风控警示</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Detail Sheet Modal -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal" tabindex="-1">
+      <div class="modal-head">
+        <div class="modal-head-main">
+          <div id="modalTitle" class="modal-title">--</div>
+          <div id="modalSub" class="modal-sub">--</div>
+        </div>
+        <div class="modal-head-actions">
+          <div id="modalQuoteSummary" class="modal-quote-summary" aria-live="polite"></div>
+          <button id="modalCloseBtn" class="modal-close" type="button" aria-label="关闭详情窗口">
+            <span>关闭</span>
+            <kbd class="kbd-hint" aria-hidden="true">ESC</kbd>
+          </button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
